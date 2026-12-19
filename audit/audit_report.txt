@@ -1,0 +1,10 @@
+PASS | Main sections 7177 whitespace-delimited words incl. equations. Abstract 251. SI 1282. Letter 307.
+772 mappings. Maximum rounding error 0.005000. Banned terms 0. Highlights 5. References 33. Figures 6. Tables 4 + 6 electronic groups. Both Word files passed structural checks.
+Protocol-only counts in design.csv originate in the author specification. Row numbers are 1-based after the header. Scale 100 means percentage units. Table 4 k identifiers recur across panels. 
+Placeholders 0. Main figure order 1 -> 2 -> 3 -> 4 -> 5. Embedded PNGs 5 main / 1 supplement. Equations 1-7. Training versions matched.
+Shared features: cement, fly_ash, slag, water, sand, coarse.
+All mappings at or below 0.005. All rendered figure labels checked. No LibreOffice page rendering.
+PASS | 205 review files. No identifying name tokens, institution, contact or personal repository matches. Anonymous Word author, last editor and comments empty. Rebuilt text and tables match.
+
+PASS | All 31 existing links in 33 references preserved after correcting two double slashes. Anonymous rebuild reproduced all six PNGs and the numerical audit CSV byte for byte. Review ZIP hashes verified. No model training performed.
+

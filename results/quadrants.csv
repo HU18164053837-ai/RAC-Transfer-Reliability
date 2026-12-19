@@ -1,0 +1,17 @@
+model,quadrant,n
+ExtraTrees,far_high,33
+ExtraTrees,far_low,25
+ExtraTrees,near_high,25
+ExtraTrees,near_low,32
+GPR,far_high,33
+GPR,far_low,25
+GPR,near_high,25
+GPR,near_low,32
+LightGBM,far_high,33
+LightGBM,far_low,25
+LightGBM,near_high,25
+LightGBM,near_low,32
+MLP_Ensemble,far_high,33
+MLP_Ensemble,far_low,25
+MLP_Ensemble,near_high,25
+MLP_Ensemble,near_low,32

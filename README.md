@@ -1,69 +1,95 @@
-# RAC-Transfer-Reliability
+# Closing the Cross-Source Reliability Gap in Recycled Aggregate Concrete Strength Prediction: Multi-Model Conformal Audits, Low-Carbon Mix Exclusion, and Few-Shot Anchor Recalibration
 
-Public research data and code repository supporting the RAC prediction reliability study.
+**Shiqi Sun and Yi Hu** · Research materials for the *Structural Concrete* manuscript
 
-## Project overview
+## Study
 
-This empirical study evaluates prediction-interval cost and the distribution of prediction service across publication sources in recycled aggregate concrete strength modelling. It uses established prediction, conformal-calibration and rejection methods; it is not a new-algorithm study. The main corpus comprises 1,736 mixture records, 115 canonical publications and 99 publication–recipe association components. Two repeated five-fold evaluations yield 3,472 dependent prediction events.
+- We evaluated ExtraTrees, LightGBM, Gaussian process regression and a neural-network ensemble in five repeats of five component-disjoint folds. The 1,736 RAC mixtures represent 115 publications and 99 connected components. A separate 586-row historical cohort supported a bidirectional transfer stress test.
+- We compared coverage, interval width and interval score, then checked which publications lost access to predictions. At 80% Joint retention, sources with larger supplementary cementitious material (SCM) fractions had lower retention. This is a composition association. The data contain no direct carbon inventory.
+- At 45 MPa, the lower endpoints of pooled two-sided conformalized quantile intervals recovered only 0–9.13% of measured feasible mixtures. We report false-pass rates separately from feasible yield.
+- In 59 eligible publications, five empirical Bayes (EB) trial anchors raised feasible yield under one-sided source-balanced residual bounds from 5.56–10.54% to 24.00–31.04% on matched remaining records. The trial comparison holds the scored rows constant within each anchor count.
 
-At nominal 90%, source-equal coverage rises from 85.31% to 92.37% with source balancing, while mean full width rises from 26.60 to 33.11 MPa; paired interval scores do not establish a clear advantage. At the 80% quota the joint selector retains approximately 80.13% of events, with RMSE 7.93 MPa and ten publications wholly absent after pooling (14/15 individually). Similar average errors can conceal different source service allocations. A decline in fixed-original-denominator service under nested rejection is algebraic, not claimed as an innovation.
+## Data and attribution
 
-## Associated manuscript
+1. Zhang, M., Liu, J., Chen, Y., Wang, Y., Kang, B., & Lu, D. (2026). [Databases for synergistic multi-performance optimization of recycled aggregate concrete using explainable machine learning and NSGA-III](https://doi.org/10.17632/3xvfyycp8d.1). Mendeley Data, version 1.
+2. Fan, H., & Zhang, S. (2026). [Design of Mechanical Strength, Creep, and Triaxial Shear of Recycled Aggregate Concrete - Data-Driven Method Database](https://doi.org/10.17632/wc898ff5pj.2). Mendeley Data, version 2.
 
-**Beyond Average Coverage: Interval Cost and Source Exclusion in Machine-Learning Predictions of Recycled Aggregate Concrete Strength**
+Both compilations use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Retain attribution and indicate modifications when reusing the data. The [processed inputs](src/inputs/) retain the 87 compiler-flagged rows, reconcile source identifiers, encode recipe links and supply the historical eligibility and split ledgers. The shared historical inputs are cement, fly ash, slag, water, sand and coarse aggregate. No strength conversion was inferred from model errors. The [input manifest](src/inputs/inputs.csv) identifies the exact files used. Code is covered by the [MIT license](LICENSE).
 
-Target journal: European Journal of Environmental and Civil Engineering (EJECE). This repository supports the manuscript's reported analyses. No acceptance, journal publication, separate archival DOI or formal GitHub Release is claimed.
+## Reading the tables
 
-## Data sources and attribution
+Coverage can be averaged by event or by publication. Service counts retained and covered events against all original events in each publication. Blank conditional rates denote empty denominators. The 2,000 bootstrap resamples use connected components and carry the five repeats together. The suffixes `_low` and `_high` identify 95% limits. A negative paired delta means the adapted value was smaller on identical non-anchor rows.
 
-- Main compilation: Zhang, M.; Liu, J.; Chen, Y.; Wang, Y.; Kang, B.; Lu, D. (2026), *Databases for synergistic multi-performance optimization of recycled aggregate concrete using explainable machine learning and NSGA-III*, Mendeley Data version 1, https://doi.org/10.17632/3xvfyycp8d.1 .
-- Historical comparison compilation: Fan, H.; Zhang, S. (2026), *Design of Mechanical Strength, Creep, and Triaxial Shear of Recycled Aggregate Concrete - Data-Driven Method Database*, Mendeley Data version 2, https://doi.org/10.17632/wc898ff5pj.2 .
+| Article location | Evidence | Result files |
+|---|---|---|
+| Table 1 | Study design and graph | [design.csv](results/design.csv) |
+| Table 2 | Point RMSE and central intervals | [intervals.csv](results/intervals.csv) |
+| Table 3 | Retention, service and break-even costs | [selection.csv](results/selection.csv), [costs.csv](results/costs.csv) |
+| Table 4 | Matched trial effects and 45 MPa yield | [anchors_paired_deltas.csv](results/anchors_paired_deltas.csv), [screening_after_anchors.csv](results/screening_after_anchors.csv) |
+| S1 | Priority diagnostics for DB36, DB82 and DB109. S1 also flags DB8, DB9, DB52 and DB77 for metadata review. Original row reconciliation remains incomplete for all seven. | [priority.csv](results/priority.csv), [shifts.csv](results/shifts.csv) |
+| S2 | Calibration and crossing sensitivity | [intervals.csv](results/intervals.csv), [empty_sets.csv](results/empty_sets.csv), [crossing_sensitivity.csv](results/crossing_sensitivity.csv) |
+| S3 | Selection, material composition and source shifts | [selection.csv](results/selection.csv), [materials.csv](results/materials.csv), [replacement.csv](results/replacement.csv), [shifts.csv](results/shifts.csv), [quadrants.csv](results/quadrants.csv), [bias_spearman.csv](results/bias_spearman.csv), [priority.csv](results/priority.csv) |
+| S4 | Screening, quantile tails and referral costs | [screening.csv](results/screening.csv), [lgbm_cqr_tail_check.csv](results/lgbm_cqr_tail_check.csv), [costs.csv](results/costs.csv) |
+| S5 | Calibration eligibility and transfer | [anchor_scal_diagnostics.csv](results/anchor_scal_diagnostics.csv), [anchor_fixed_diagnostics.csv](results/anchor_fixed_diagnostics.csv), [pool_widths.csv](results/pool_widths.csv), [rebound.csv](results/rebound.csv), [anchors.csv](results/anchors.csv), [anchors_pooled.csv](results/anchors_pooled.csv), [anchors_paired_deltas.csv](results/anchors_paired_deltas.csv), [anchor_sources.csv](results/anchor_sources.csv), [trajectory.csv](results/trajectory.csv), [screening_after_anchors.csv](results/screening_after_anchors.csv) |
+| S6 | Environment, convergence and provenance | [training_versions.csv](results/training_versions.csv), [mlp_warnings.csv](results/mlp_warnings.csv), [reuse.csv](results/reuse.csv) |
 
-Both source dataset records state CC BY 4.0. The actual analysis workbooks, source mappings and already-used derived inputs are included with checksums. The historical corpus is used for stress testing; it is not a new independent confirmation cohort. See [data provenance](data/raw/SOURCES.md) and [raw-to-matrix lineage](reproducibility/DATA_LINEAGE.md).
+| Figure | Result tables | Publication files |
+|---|---|---|
+| Fig. 1 | [intervals.csv](results/intervals.csv) | [600 dpi PNG](figures/fig1_interval_cost.png) · [Vector PDF](figures/fig1_interval_cost.pdf) · [Plot data](figures/fig1_interval_cost.csv) |
+| Fig. 2 | [materials.csv](results/materials.csv), [shifts.csv](results/shifts.csv) | [600 dpi PNG](figures/fig2_scm_and_shift.png) · [Vector PDF](figures/fig2_scm_and_shift.pdf) · [Plot data](figures/fig2_scm_and_shift.csv) |
+| Fig. 3 | [screening.csv](results/screening.csv) | [600 dpi PNG](figures/fig3_screening.png) · [Vector PDF](figures/fig3_screening.pdf) · [Plot data](figures/fig3_screening.csv) |
+| Fig. 4 | [costs.csv](results/costs.csv) | [600 dpi PNG](figures/fig4_cost_frontier.png) · [Vector PDF](figures/fig4_cost_frontier.pdf) · [Plot data](figures/fig4_cost_frontier.csv) |
+| Fig. 5 | [anchors_paired_deltas.csv](results/anchors_paired_deltas.csv), [screening_after_anchors.csv](results/screening_after_anchors.csv) | [600 dpi PNG](figures/fig5_local_recalibration.png) · [Vector PDF](figures/fig5_local_recalibration.pdf) · [Plot data](figures/fig5_local_recalibration.csv) |
+| Fig. S1 | [selection.csv](results/selection.csv) | [600 dpi PNG](figures/figS1_selection.png) · [Vector PDF](figures/figS1_selection.pdf) · [Plot data](figures/figS1_selection.csv) |
 
-## Repository contents
+[Claim mapping](audit/claim_to_csv_audit.csv) · [Numerical ledger](audit/verified_truth_ledger.md) · [Manuscript audit report](audit/audit_report.txt) · [SHA-256 manifest](audit/SHA256SUMS)
 
-| Location | Material |
-| --- | --- |
-| `data/raw/`, `data/derived/` | Compiler workbooks, source metadata and processed modelling inputs |
-| `results/` | Phase 1 components, eligibility records, splits and stress-test results |
-| `phase2/` | Actual fixed-model, calibration, grouped evaluation and selection code; frozen matrices, predictions, split/OOF ledgers and uncertainty outputs |
-| `phase3/` | Source-service and interval-score code/results, source diagnostics and bounded independent-data search evidence |
-| `phase4/source_data/`, `phase4/tables/` | Numerical source data for manuscript figures and three main tables |
-| `figures/`, `phase4/plot_figures.py`, `phase4/plot_fig1_v02.py` | Five main figures, Figure S1 and their actual plotting scripts |
-| `supplementary/` | SI, verified reference records and the electronic-file index mapping each SI CSV to its canonical repository location |
-| `configs/`, `reproducibility/` | Frozen model/seed configuration, dependencies, computational lineage and recorded reproduction checks |
-| `checksums/` | SHA-256 inventory, original-file mapping and path-adaptation records |
+The ledger and audit report preserve the authoring-time record. Resolve its relative data links in [results](results/). The public audit recomputes the numerical mappings without requiring private manuscript files.
 
-Stage paths are retained so the actual analysis code remains traceable. Explicit shared-input maps avoid duplicated large prediction and split files. Publisher full texts, cached environments and submission correspondence are not part of the research archive.
+## Reproduction
 
-## Reproducibility instructions
+Use Python 3.12.16 (64-bit Windows reference environment). The complete [recorded environment](results/training_versions.csv) includes pip 25.0.1. Core packages are NumPy 2.5.4, pandas 3.1.0, SciPy 1.18.1, scikit-learn 1.9.1, LightGBM 4.6.0, Matplotlib 3.11.2 and Pillow 13.0.0. Install the exact recorded pins where available. Font substitution for Arial or a different rendering backend can affect appearance.
 
-Install the declared dependencies in a clean Python environment, then run:
+Run from the repository root in a fresh virtual environment. Generated files stay in the ignored `build/` directory. Use a fresh checkout for a clean retraining run because completed run files are cached.
 
-```text
-python -m pip install -r reproducibility/requirements.txt
-python scripts/verify_integrity.py
-python scripts/verify_saved_results.py
-python scripts/regenerate_figures.py
+### Fast checks without model fitting
+
+```sh
+python -m pip install -r src/requirements.txt
+python -X utf8 src/verify_design.py
+python src/audit_manuscript.py
+python src/rebuild_figures.py
+python src/audit_manuscript.py --figures
 ```
 
-These checks verify file hashes, raw-to-matrix content and grouped splits, recalculate the saved-prediction metrics, and regenerate all five main figures plus Figure S1 into `reproduced/figures/`. They do not fit a model or rerun statistical resampling. The [full reproduction guide](reproducibility/REPRODUCE.md) documents execution order, the optional original full-training pathway, resources and limitations. [Recorded test results](reproducibility/test_results/README.md) report 600 operating points and 12,100 recalculated values; six regenerated PNGs matched the frozen figures in the recorded environment.
+These checks reconstruct the 556 recipe links and 99 components, verify file hashes and all 772 numerical mappings, and compare six rebuilt figure source tables with their published counterparts. Generated images are in `build/figures/`. Published PNGs and PDFs remain in [figures](figures/).
 
-## Software environment
+### Full analysis from the processed ledgers
 
-The recorded environment uses Python 3.12.14, NumPy 2.5.4, pandas 3.1.0, SciPy 1.18.1, scikit-learn 1.9.1 and matplotlib 3.11.2. Exact direct requirements are in [requirements.txt](reproducibility/requirements.txt); the [resolved Windows environment](reproducibility/requirements-resolved-windows.txt) records transitive versions. A [conda/pip environment file](reproducibility/environment.yml) is also supplied. Font/platform differences may affect rendered image bytes; numerical tolerances and the tested resource scope are documented in the reproduction guide.
+The release entry point fits the four families directly using the specified final settings. Each of the four shard numbers selects a disjoint subset of the 27 runs. Execute all four before calibration. Training uses inner grouped folds for eligible hyperparameters. Local correction recalibrates on held-out publications. The variable and fixed eligibility comparison uses the same learners and target rows in both arms.
 
-## Data and code licensing
+```sh
+python src/base.py
+python src/train.py 0
+python src/train.py 1
+python src/train.py 2
+python src/train.py 3
+python src/intervals.py
+python src/evaluate.py
+python src/anchors.py 0
+python src/anchors.py 1
+python src/anchors.py 2
+python src/anchors.py 3
+python src/local_summary.py
+python src/finish.py
+python src/audit21.py
+python src/pool_ablation.py
+python src/extract_truth_ledger.py
+python -X utf8 src/report21.py
+python src/rebuild_figures.py --computed
+python src/tests/check.py
+python src/tests/paired.py
+python src/audit_manuscript.py --computed --figures
+```
 
-The two compiler datasets retain their stated CC BY 4.0 licences, attribution and processing-change notes. This does not confer redistribution rights over every underlying publication or automatically assign an open-source licence to author code. The repository is publicly accessible, but no new code licence is introduced by this README revision. Existing [licensing records](LICENSES/README.md) remain unchanged. No third-party software environment is vendored.
-
-## Research limitations
-
-Seven priority sources retain unknown original row-level methods or mappings. The evidence is internal and exploration-informed; historical cross-corpus results are stress tests. Source-balanced empirical coverage is not a proven guarantee for unseen sources. The two repeats share records, and frozen confidence intervals are conditional on the corpus, fitted predictions and design. Service fractions are not engineering safety probabilities. Rejection-induced decline under a fixed original denominator is algebraic rather than a claimed innovation.
-
-## Citation and version information
-
-Cite each original dataset using its own compiler attribution and Mendeley Data DOI above. For this study's research materials, record the Git commit used. The frozen scientific-material baseline is [`30d9e8f2c0853325dc4cb2ecde01d580105a18eb`](https://github.com/HU18164053837-ai/RAC-Transfer-Reliability/tree/30d9e8f2c0853325dc4cb2ecde01d580105a18eb). Current documentation changes can be identified in the repository's commit history. No separate archival DOI or formal Release has been created.
-
-This repository is now public and directly accessible without a GitHub login. Its owner-identifying address is not an anonymized review link; the journal's editorial office should resolve how it is presented during double-anonymized review. Public availability and the journal's handling of reviewer anonymity are separate matters.
+The last command compares 24 regenerated tables with [results](results/) using relative and absolute tolerances of 1e-9. Three additional files document protocol counts, environment versions and original reuse checksums. Their contents are provenance records. Exact numerical agreement can depend on the numerical libraries and platform. The archived release can also be inspected through the repository tags.
