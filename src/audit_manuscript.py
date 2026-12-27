@@ -43,12 +43,12 @@ for a in claims:
 assert len(errors)==772
 print('Claim audit:',dict(Counter(x['location'] for x in claims)), 'maximum error',max(errors))
 files=list((R/'figures').glob('fig*.png'))
-assert len(files)==6
+assert len(files)==8
 for png in files:
     assert min(Image.open(png).info['dpi'])>599
     assert png.with_suffix('.pdf').read_bytes().startswith(b'%PDF')
     assert png.with_suffix('.csv').exists()
-    if '--figures' in sys.argv:
+    if '--figures' in sys.argv and not png.name.startswith(('figS2','figS3')):
         dest=R/'build/figures'/png.name
         assert min(Image.open(dest).info['dpi'])>599
         assert dest.with_suffix('.pdf').stat().st_size>1000
@@ -60,4 +60,5 @@ if '--computed' in sys.argv:
     assert len(generated)==24,len(generated)
     print('Compared 24 generated tables with published results.')
 print('PASS')
+
 

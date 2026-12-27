@@ -1,6 +1,6 @@
 # Closing the Cross-Source Reliability Gap in Recycled Aggregate Concrete Strength Prediction: Multi-Model Conformal Audits, Low-Carbon Mix Exclusion, and Few-Shot Anchor Recalibration
 
-**Shiqi Sun and Yi Hu** · Research materials for the *Structural Concrete* manuscript
+**Shiqi Sun and Yi Hu** · Research materials for the *Structures* manuscript
 
 ## Study
 
@@ -93,3 +93,26 @@ python src/audit_manuscript.py --computed --figures
 ```
 
 The last command compares 24 regenerated tables with [results](results/) using relative and absolute tolerances of 1e-9. Three additional files document protocol counts, environment versions and original reuse checksums. Their contents are provenance records. Exact numerical agreement can depend on the numerical libraries and platform. The archived release can also be inspected through the repository tags.
+
+## Reference inference
+
+The [deployment guide](deployment/README_DEPLOYMENT.md) lists units, CLI options and limitations. Run the following from the repository root in the pinned environment.
+
+```sh
+cd deployment
+python predict_and_recalibrate.py --model ExtraTrees --mixes example_new_mixes.csv --target 45 --out zero.csv
+python predict_and_recalibrate.py --model ExtraTrees --mixes example_new_mixes.csv --anchors example_anchors.csv --target 45 --out local.csv
+cd ..
+```
+
+[Table 2A](results/table2a_base_metrics.csv) and [Fig. S2](figures/figS2_model_diagnostics.pdf) use held-out events. [Table 5](results/table5_db109_worked_example.csv) and its [summary](results/table5_db109_worked_example.json) use the first repeat only. [Fig. S3](figures/figS3_physical_interpretability.pdf) describes full-data fits, including local departures from monotonicity. [Event data](figures/figS2_model_diagnostics.csv) and [all response curves](figures/figS3_physical_interpretability.csv) accompany the figures. The serialized models are separate from every benchmark. Historical mean corrections do not establish coverage on new projects.
+
+For optional regeneration in a disposable checkout after full analysis, run the commands below. They overwrite reference artifacts and diagnostic files. Save the original checkout for integrity checks.
+
+```sh
+python src/compute_base_diagnostics.py
+python src/extract_worked_example.py
+python src/build_deployment_package.py
+python src/physical.py
+python src/plot_s3.py
+```

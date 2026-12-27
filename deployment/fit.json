@@ -1,0 +1,35 @@
+{
+  "ExtraTrees": {
+    "cv_mse": [
+      77.99658537730394,
+      75.57976400945412
+    ],
+    "index": 1,
+    "seed": 2026121628,
+    "convergence": 0
+  },
+  "LightGBM": {
+    "cv_mse": [
+      82.88547539259206,
+      83.24055449404368
+    ],
+    "index": 0,
+    "seed": 2026121628,
+    "convergence": 0
+  },
+  "GPR": {
+    "cv_mse": [],
+    "index": 0,
+    "seed": 2026121628,
+    "convergence": 0
+  },
+  "MLP_Ensemble": {
+    "cv_mse": [
+      132.64950726438002,
+      121.85162104893884
+    ],
+    "index": 1,
+    "seed": 2026121628,
+    "convergence": 0
+  }
+}
